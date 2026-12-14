@@ -1,7 +1,7 @@
 [project]
 name = "notification-producer-api"
 version = "0.1.0"
-description = "Add your description here"
+description = "FastAPI service that validates notification events and publishes them to Kafka."
 readme = "README.md"
 authors = [
     { name = "WillamesCampos", email = "willwjccampos@gmail.com" }

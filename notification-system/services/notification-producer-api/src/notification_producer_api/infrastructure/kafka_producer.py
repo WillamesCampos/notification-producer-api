@@ -20,17 +20,17 @@ async def init_kafka_producer() -> AIOKafkaProducer:
         try:
             _producer = AIOKafkaProducer(bootstrap_servers=settings.kafka_bootstrap_servers, value_serializer=lambda v: json.dumps(v).encode("utf-8"))
             await _producer.start()
-            logger.info(f"✅ Kafka Producer conectado em {settings.kafka_bootstrap_servers}")
+            logger.info(f"✅ Kafka Producer connected to {settings.kafka_bootstrap_servers}")
             return _producer
         except Exception as e:
             if attempt < max_retries - 1:
                 logger.warning(
-                    f"⚠️ Tentativa {attempt + 1}/{max_retries} falhou. "
-                    f"Kafka pode ainda estar inicializando. Aguardando {retry_delay}s..."
+                    f"⚠️ Attempt {attempt + 1}/{max_retries} failed. "
+                    f"Kafka may still be starting up. Waiting {retry_delay}s..."
                 )
                 await asyncio.sleep(retry_delay)
             else:
-                logger.error(f"❌ Erro ao conectar ao Kafka: {str(e)}")
+                logger.error(f"❌ Failed to connect to Kafka: {str(e)}")
                 raise
 
 

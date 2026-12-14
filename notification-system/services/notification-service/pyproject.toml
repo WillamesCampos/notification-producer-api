@@ -1,7 +1,7 @@
 [project]
 name = "notification-service"
 version = "0.1.0"
-description = "Add your description here"
+description = "FastAPI service that consumes notification events from Kafka and stores them in MongoDB."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
