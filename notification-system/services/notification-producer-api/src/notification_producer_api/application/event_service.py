@@ -12,25 +12,25 @@
 
 
 # class EventService:
-#     """Service layer para lógica de publicação de eventos."""
+#     """Service layer for event publishing logic."""
 
 #     @staticmethod
 #     async def publish_notification_event(request: PublishEventRequest, topic: str) -> NotificationEvent:
 #         """
-#         Cria e publica um evento de notificação no Kafka.
+#         Build and publish a notification event to Kafka.
         
 #         Args:
-#             request: Dados do evento a ser publicado
-#             topic: Tópico do Kafka onde o evento será publicado
+#             request: Data of the event to publish
+#             topic: Kafka topic to publish the event to
             
 #         Returns:
-#             NotificationEvent: Evento criado e publicado
+#             NotificationEvent: The created and published event
             
 #         Raises:
-#             RuntimeError: Se o producer não estiver inicializado
-#             Exception: Erros de publicação no Kafka
+#             RuntimeError: If the producer is not initialized
+#             Exception: Kafka publishing errors
 #         """
-#         # Cria metadados do evento
+#         # Build the event metadata
 #         metadata = EventMetadata(
 #             event_id=str(uuid.uuid4()),
 #             event_type=request.event_type,
@@ -39,13 +39,13 @@
 #             user_id=request.user_id,
 #         )
 
-#         # Cria payload
+#         # Build the payload
 #         payload = EventPayload(data=request.payload)
 
-#         # Monta evento completo
+#         # Assemble the full event
 #         event = NotificationEvent(metadata=metadata, payload=payload)
 
-#         # Publica no Kafka
+#         # Publish to Kafka
 #         try:
 #             await publish_event(topic=topic, event=event.to_dict())
 #             logger.info(

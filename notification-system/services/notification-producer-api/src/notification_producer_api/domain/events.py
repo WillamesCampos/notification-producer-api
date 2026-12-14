@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field, field_validator
 
 
 class EventType(str, Enum):
-    """Tipos de eventos suportados pelo sistema."""
+    """Event types supported by the system."""
     NOTIFICATION_CREATED = "notification.created"
     NOTIFICATION_SENT = "notification.sent"
     NOTIFICATION_FAILED = "notification.failed"
@@ -14,8 +14,8 @@ class EventType(str, Enum):
 
 
 class EventRequest(BaseModel):
-    event_type: EventType = Field(..., description="Tipo do evento")
-    user_id: str = Field(..., description="ID do usuário relacionado ao evento")
-    payload: dict = Field(..., description="Dados do evento")
+    event_type: EventType = Field(..., description="Event type")
+    user_id: str = Field(..., description="ID of the user the event refers to")
+    payload: dict = Field(..., description="Event data")
 
 
