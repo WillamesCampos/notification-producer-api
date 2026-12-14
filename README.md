@@ -1,5 +1,5 @@
 <div align="center">
-  <img width="250" height="250" alt="Notification System logo" src="https://github.com/user-attachments/assets/5460ba01-9b90-4958-9c70-2b2bf8393470" />
+  <img width="800" alt="Notification System — Event-driven notifications with Kafka." src="./docs/assets/notification-system-banner.png" />
 </div>
 
 # 🔔 Notification System
